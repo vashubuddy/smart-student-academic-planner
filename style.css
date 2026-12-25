@@ -448,3 +448,21 @@ footer {
         font-size: 28px;
     }
 }
+.motivation-box {
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    text-align: center;
+    background: #ede9fe;
+    border-radius: 20px;
+    color: #4c1d95;
+}
+
+.motivation-box button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #7c3aed;
+    color: white;
+    cursor: pointer;
+}

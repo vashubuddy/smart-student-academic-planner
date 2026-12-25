@@ -1158,7 +1158,6 @@ if ("serviceWorker" in navigator) {
     });
 }
 
-
 /* INITIAL RENDER */
 
 renderTasks();
@@ -1172,3 +1171,23 @@ renderNotes();
 renderCharts();
 updateTimer();
 dashboard();
+const motivationQuotes = [
+    "Small steps every day lead to big success.",
+    "Your future is created by what you do today.",
+    "Progress is better than perfection.",
+    "Stay consistent and trust the process.",
+    "Dream big. Start small. Never stop."
+];
+
+const motivationBtn = document.getElementById("motivation-btn");
+const motivationText = document.getElementById("motivation-text");
+
+if (motivationBtn && motivationText) {
+    motivationBtn.addEventListener("click", () => {
+        const randomIndex = Math.floor(
+            Math.random() * motivationQuotes.length
+        );
+
+        motivationText.textContent = motivationQuotes[randomIndex];
+    });
+}
