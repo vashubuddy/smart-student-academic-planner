@@ -448,3 +448,17 @@ footer {
         font-size: 28px;
     }
 }
+.dark-mode-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 9999;
+}
+
+body.dark-mode {
+    background: #121212;
+    color: white;
+}

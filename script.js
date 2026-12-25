@@ -1172,3 +1172,10 @@ renderNotes();
 renderCharts();
 updateTimer();
 dashboard();
+const darkBtn = document.getElementById("dark-mode-btn");
+
+if (darkBtn) {
+    darkBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+    });
+}
