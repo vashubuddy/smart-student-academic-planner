@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>StudyFlow 3.0</title>
+
+    <meta name="theme-color" content="#7c3aed">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- ONBOARDING -->
+
+<div id="onboarding" class="overlay hidden">
+
+    <form id="profileForm" class="modal">
+
+        <h1>Welcome to StudyFlow 🚀</h1>
+
+        <p>Let's personalize your academic workspace.</p>
+
+        <label>Your name</label>
+        <input id="studentName" placeholder="Enter name" required>
+
+        <label>Course</label>
+        <input id="course" placeholder="B.Tech / BCA / Other" required>
+
+        <label>Semester</label>
+        <input id="semester" type="number" min="1" required>
+
+        <label>Daily study target (hours)</label>
+        <input id="target" type="number" min="1" max="24" required>
+
+        <button>Let's Start</button>
+
+    </form>
+
+</div>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <h2>🎓 StudyFlow</h2>
+    <p>Academic Workspace</p>
+
+    <nav>
+
+        <a href="#dashboard">Dashboard</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#challenge">50-Day Challenge</a>
+        <a href="#habits">Habits</a>
+        <a href="#revision">Revision</a>
+        <a href="#focus">Focus Zone</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#notes">Notes</a>
+        <a href="#assistant">Study Assistant</a>
+        <a href="#settings">Settings</a>
+
+    </nav>
+
+    <button id="themeBtn">🌙 Dark Mode</button>
+
+</aside>
+
+
+<main>
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <input id="search" placeholder="Search sections...">
+
+        <div>
+            <strong id="liveClock"></strong>
+            <p id="profileInfo"></p>
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard">
+
+        <div class="hero">
+
+            <p id="date"></p>
+
+            <h1 id="greeting">Welcome! 👋</h1>
+
+            <p>Make progress, not excuses.</p>
+
+            <div class="hero-bottom">
+
+                <div>
+
+                    <h3 id="level">Level 1</h3>
+
+                    <p id="xpText">0 / 100 XP</p>
+
+                    <div class="progress">
+                        <div id="xpBar"></div>
+                    </div>
+
+                </div>
+
+                <div class="ring" id="targetRing">
+
+                    <span id="targetPercent">0%</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="stats">
+
+            <article>
+                <p>Today's Study</p>
+                <h2 id="todayHours">0h</h2>
+            </article>
+
+            <article>
+                <p>Completed Tasks</p>
+                <h2 id="doneTasks">0</h2>
+            </article>
+
+            <article>
+                <p>Study Streak</p>
+                <h2 id="streak">0 🔥</h2>
+            </article>
+
+            <article>
+                <p>Next Exam</p>
+                <h2 id="nextExam">No exam</h2>
+            </article>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Study Activity</h2>
+
+            <p>Last 84 days</p>
+
+            <div id="heatmap"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TASKS -->
+
+    <section class="card" id="tasks">
+
+        <h2>📝 Task Manager</h2>
+
+        <form id="taskForm">
+
+            <input id="taskInput" placeholder="New task" required>
+
+            <select id="priority">
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+            </select>
+
+            <button>Add Task</button>
+
+        </form>
+
+        <div id="taskList"></div>
+
+    </section>
+
+
+    <!-- TIMETABLE -->
+
+    <section class="card" id="timetable">
+
+        <h2>📅 Smart Timetable</h2>
+
+        <form id="scheduleForm">
+
+            <select id="day">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+            </select>
+
+            <input id="scheduleSubject" placeholder="Subject" required>
+
+            <input id="scheduleTime" type="time" required>
+
+            <button>Save Schedule</button>
+
+        </form>
+
+        <div id="scheduleList"></div>
+
+        <h2>Exam Countdown</h2>
+
+        <form id="examForm">
+
+            <input id="examName" placeholder="Exam name" required>
+
+            <input id="examDate" type="date" required>
+
+            <button>Add Exam</button>
+
+        </form>
+
+        <div id="examList"></div>
+
+    </section>
+
+
+    <!-- SYLLABUS -->
+
+    <section class="card" id="syllabus">
+
+        <h2>📚 Syllabus Manager</h2>
+
+        <form id="subjectForm">
+
+            <input id="subjectName" placeholder="Subject name" required>
+
+            <button>Add Subject</button>
+
+        </form>
+
+        <div id="subjectList"></div>
+
+    </section>
+
+
+    <!-- CHALLENGE -->
+
+    <section class="card" id="challenge">
+
+        <h2>🔥 50-Day Challenge</h2>
+
+        <div class="progress">
+            <div id="challengeBar"></div>
+        </div>
+
+        <p id="challengeText"></p>
+
+        <div id="challengeGrid"></div>
+
+    </section>
+
+
+    <!-- HABITS -->
+
+    <section class="card" id="habits">
+
+        <h2>🌱 Daily Habits</h2>
+
+        <form id="habitForm">
+
+            <input id="habitInput" placeholder="New habit" required>
+
+            <button>Add Habit</button>
+
+        </form>
+
+        <div id="habitList"></div>
+
+    </section>
+
+
+    <!-- REVISION -->
+
+    <section class="card" id="revision">
+
+        <h2>🧠 Spaced Revision</h2>
+
+        <form id="revisionForm">
+
+            <input id="revisionTopic" placeholder="Topic completed" required>
+
+            <button>Schedule Revision</button>
+
+        </form>
+
+        <div id="revisionList"></div>
+
+    </section>
+
+
+    <!-- FOCUS -->
+
+    <section class="card focus" id="focus">
+
+        <h2>🎯 Focus Zone</h2>
+
+        <input id="focusSubject" placeholder="What are you studying?">
+
+        <div class="timer">
+
+            <h1 id="timer">25:00</h1>
+
+        </div>
+
+        <form id="timerForm">
+
+            <input id="duration" type="number"
+                   min="1" max="180"
+                   placeholder="Minutes" required>
+
+            <button>Set Timer</button>
+
+        </form>
+
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+        <button id="fullscreenBtn">Full Screen</button>
+
+    </section>
+
+
+    <!-- ANALYTICS -->
+
+    <section class="card" id="analytics">
+
+        <h2>📊 Study Analytics</h2>
+
+        <form id="sessionForm">
+
+            <input id="sessionSubject" placeholder="Subject" required>
+
+            <input id="sessionMinutes" type="number"
+                   min="1" placeholder="Minutes" required>
+
+            <button>Log Study</button>
+
+        </form>
+
+        <div class="charts">
+
+            <canvas id="subjectChart"></canvas>
+
+            <canvas id="weeklyChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="card" id="achievements">
+
+        <h2>🏆 Achievement Center</h2>
+
+        <div id="badgeList"></div>
+
+    </section>
+
+
+    <!-- NOTES -->
+
+    <section class="card" id="notes">
+
+        <h2>📓 Notes & Resources</h2>
+
+        <form id="noteForm">
+
+            <input id="noteTitle" placeholder="Title" required>
+
+            <textarea id="noteContent"
+                      placeholder="Write your notes..."
+                      required></textarea>
+
+            <button>Save Note</button>
+
+        </form>
+
+        <input id="noteSearch" placeholder="Search notes">
+
+        <div id="noteList"></div>
+
+        <div class="links">
+
+            <a href="https://github.com" target="_blank">GitHub</a>
+
+            <a href="https://leetcode.com" target="_blank">LeetCode</a>
+
+            <a href="https://roadmap.sh" target="_blank">Roadmap</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ASSISTANT -->
+
+    <section class="card" id="assistant">
+
+        <h2>🤖 Smart Study Assistant</h2>
+
+        <div id="chatBox"></div>
+
+        <form id="chatForm">
+
+            <input id="chatInput" placeholder="Ask about study, exams, DSA..." required>
+
+            <button>Ask</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section class="card" id="settings">
+
+        <h2>⚙️ Settings & Backup</h2>
+
+        <button id="editProfile">Edit Profile</button>
+
+        <button id="exportBtn">Export Data</button>
+
+        <label class="button">
+
+            Import Data
+
+            <input id="importFile" type="file"
+                   accept=".json" hidden>
+
+        </label>
+
+        <button id="installBtn" hidden>Install App</button>
+
+        <button id="resetBtnData" class="danger">Reset All Data</button>
+
+    </section>
+
+    <footer>StudyFlow 3.0 — Build your future 💜</footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
