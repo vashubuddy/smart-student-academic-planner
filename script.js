@@ -1191,3 +1191,19 @@ if (darkBtn) {
         }
     });
 }
+document.addEventListener("keydown", (event) => {
+    const tag = event.target.tagName;
+
+    if (tag === "INPUT" || tag === "TEXTAREA" ||
+        event.target.isContentEditable) {
+        return;
+    }
+
+    if (event.key.toLowerCase() === "d") {
+        const darkButton = document.getElementById("dark-mode-btn");
+
+        if (darkButton) {
+            darkButton.click();
+        }
+    }
+});
